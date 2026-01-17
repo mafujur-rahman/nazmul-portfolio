@@ -1,9 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function AboutSection() {
+  const sectionRef = useRef(null);
+  const textRef = useRef(null);
+  const imageRef = useRef(null);
+
   const containerRef = useRef(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [active, setActive] = useState(false);
@@ -16,13 +24,56 @@ export default function AboutSection() {
     });
   };
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // TEXT – moves faster
+      gsap.fromTo(
+        textRef.current,
+        { y: 120 },
+        {
+          y: -120,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.2,
+          },
+        }
+      );
+
+      // IMAGE – moves slower
+      gsap.fromTo(
+        imageRef.current,
+        { y: 60 },
+        {
+          y: -60,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.5,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="relative w-full min-h-screen px-6 lg:px-20 py-24 bg-black overflow-hidden">
-      
+    <section
+      ref={sectionRef}
+      className="relative w-full min-h-screen px-6 lg:px-20 py-24 bg-black overflow-hidden"
+    >
       <div className="flex flex-col-reverse lg:flex-row items-center gap-16 lg:gap-24 w-full">
         
         {/* LEFT TEXT COLUMN */}
-        <div className="lg:w-2/5 flex flex-col justify-center text-white space-y-6">
+        <div
+          ref={textRef}
+          className="lg:w-2/5 flex flex-col justify-center text-white space-y-6 will-change-transform"
+        >
           <h1 className="text-5xl md:text-6xl font-bold tracking-wide">
             <span className="bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">
               ABOUT <span className="font-light">ME</span>
@@ -57,13 +108,15 @@ export default function AboutSection() {
           onMouseLeave={() => setActive(false)}
           className="lg:w-3/5 relative w-full h-[550px] lg:h-[700px] rounded-xl overflow-hidden cursor-none"
         >
-          <Image
-            src="/about.jpg"
-            alt="Nazmul"
-            fill
-            className="object-cover rounded-xl"
-            priority
-          />
+          <div ref={imageRef} className="absolute inset-0 will-change-transform">
+            <Image
+              src="/about.jpg"
+              alt="Nazmul"
+              fill
+              className="object-cover rounded-xl"
+              priority
+            />
+          </div>
 
           {active && (
             <div

@@ -1,4 +1,5 @@
-'use client'
+'use client';
+
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,33 +16,33 @@ const Pricing = () => {
         const title = titleRef.current;
         const cards = cardsRef.current;
 
-        // Pin Pricing title
+        /* ---------------- Title Pin (Desktop Only) ---------------- */
         ScrollTrigger.create({
             trigger: title,
-            start: "top 10%",
+            start: "top 15%",
             end: "+=680",
-            pin: true,
+            pin: window.innerWidth >= 1024, // disable pin on mobile/tablet
             pinSpacing: false,
             scrub: true,
         });
 
-        // Animate card entrance
+        /* ---------------- Cards Entrance ---------------- */
         gsap.fromTo(
             cards,
-            { opacity: 0, y: 100 },
+            { opacity: 0, y: 80 },
             {
                 opacity: 1,
                 y: 0,
                 scrollTrigger: {
                     trigger: title,
                     start: "top 80%",
-                    end: "top 20%",
+                    end: "top 30%",
                     scrub: true,
                 },
             }
         );
 
-        // Fade out title after cards
+        /* ---------------- Title Fade Out ---------------- */
         gsap.to(title, {
             opacity: 0,
             scrollTrigger: {
@@ -52,9 +53,12 @@ const Pricing = () => {
             },
         });
 
-        // Animate pricing values
+        /* ---------------- Price Count Animation ---------------- */
+        const finalPrices = [299, 799, 1499];
+
         priceRefs.current.forEach((el, i) => {
-            const finalPrices = [299, 799, 1499];
+            if (!el) return;
+
             const obj = { val: 0 };
 
             gsap.to(obj, {
@@ -66,7 +70,7 @@ const Pricing = () => {
                     start: "top 95%",
                 },
                 onUpdate: () => {
-                    if (el) el.textContent = `$${Math.floor(obj.val)}`;
+                    el.textContent = `$${Math.floor(obj.val)}`;
                 },
             });
         });
@@ -81,7 +85,6 @@ const Pricing = () => {
             title: "Starter",
             desc: "Perfect for individuals starting out with their brand.",
             features: ["Logo Design", "Business Card", "Social Media Kit"],
-            price: "$299",
         },
         {
             title: "Professional",
@@ -92,7 +95,6 @@ const Pricing = () => {
                 "Social Templates",
                 "Brand Guide",
             ],
-            price: "$799",
         },
         {
             title: "Enterprise",
@@ -103,52 +105,90 @@ const Pricing = () => {
                 "Website Design (Figma)",
                 "Marketing Materials",
             ],
-            price: "$1499",
         },
     ];
 
     return (
         <section
             ref={sectionRef}
-            className="relative  bg-black px-6 py-32"
+            className="
+        relative bg-black
+        px-4 sm:px-6 md:px-10 lg:px-16
+        py-20 sm:py-24 lg:py-32
+      "
         >
-            {/* Title */}
+            {/* ---------------- Title ---------------- */}
             <div
                 ref={titleRef}
-                className="text-center text-white text-[130px] font-black tracking-tight "
+                className="
+    text-center
+    font-black tracking-tight
+    text-[clamp(44px,8vw,130px)]
+  "
             >
-                Pricing
+                <span className="bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">
+                    Pricing
+                </span>
             </div>
 
-            {/* Cards */}
+
+            {/* ---------------- Cards ---------------- */}
             <div
                 ref={cardsRef}
-                className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 mt-20"
+                className="
+          max-w-6xl mx-auto
+          grid grid-cols-1 md:grid-cols-3
+          gap-8 md:gap-10
+          mt-16 sm:mt-20
+        "
             >
                 {plans.map((plan, i) => (
                     <div
                         key={i}
-                        className="relative group rounded-3xl p-10 text-white shadow-xl flex flex-col justify-between bg-white/10 backdrop-blur-xl border border-white/10 transition-all duration-300 transform hover:scale-[1.035] overflow-hidden before:z-[-1]"
+                        className="
+              relative group rounded-3xl
+              p-6 sm:p-8 lg:p-10
+              text-white
+              shadow-xl flex flex-col justify-between
+              bg-white/10 backdrop-blur-xl
+              border border-white/10
+              transition-all duration-300
+              hover:scale-[1.035]
+              overflow-hidden
+            "
                     >
                         <div>
-                            <h3 className="text-3xl font-bold text-cyan-400 mb-4">
+                            <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-cyan-400 mb-4">
                                 {plan.title}
                             </h3>
-                            <p className="text-gray-300 mb-6">{plan.desc}</p>
-                            <ul className="text-sm text-gray-200 mb-6 space-y-2">
+
+                            <p className="text-sm sm:text-base text-gray-300 mb-6">
+                                {plan.desc}
+                            </p>
+
+                            <ul className="text-xs sm:text-sm text-gray-200 mb-6 space-y-2">
                                 {plan.features.map((item, j) => (
                                     <li key={j}>✔ {item}</li>
                                 ))}
                             </ul>
                         </div>
+
                         <div>
                             <div
                                 ref={(el) => (priceRefs.current[i] = el)}
-                                className="text-4xl font-extrabold text-white mb-6"
+                                className="text-3xl sm:text-4xl font-extrabold text-white mb-6"
                             >
                                 $0
                             </div>
-                            <button className="w-full bg-cyan-600 hover:bg-cyan-700 transition-all text-white py-3 rounded-xl font-semibold tracking-wide">
+
+                            <button className="
+                w-full
+                bg-cyan-600 hover:bg-cyan-700
+                transition-all
+                text-white
+                py-3 rounded-xl
+                font-semibold tracking-wide
+              ">
                                 Choose Plan
                             </button>
                         </div>

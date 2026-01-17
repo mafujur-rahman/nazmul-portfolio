@@ -132,23 +132,24 @@ const Highlight = () => {
                     GROW WITH THE LEADING PLATFORM
                 </h2>
 
-                <p className="text-[140px] font-extrabold leading-none tracking-tight powering">
+                <p className="powering font-extrabold leading-none tracking-tight text-[clamp(42px,8vw,140px)]">
                     POWERING
                 </p>
+
                 <p
-                    className="text-[140px] font-extrabold leading-none tracking-tight gradient-cyan"
+                    className="powering font-extrabold leading-none tracking-tight text-[clamp(42px,8vw,140px)] gradient-cyan"
                 >
                     80 BILLION
                 </p>
                 <p
-                    className="text-[140px] font-extrabold leading-none tracking-tight gradient-pink"
+                    className="powering font-extrabold leading-none tracking-tight text-[clamp(42px,8vw,140px)] gradient-pink"
                 >
                     MINUTES OF
                 </p>
-                <p className="text-[140px] font-extrabold leading-none tracking-tight video-voice">
+                <p className="powering font-extrabold leading-none tracking-tight text-[clamp(42px,8vw,140px)] video-voice">
                     VIDEO AND VOICE
                 </p>
-                <p className="text-[140px] font-extrabold leading-none tracking-tight every-month">
+                <p className="powering font-extrabold leading-none tracking-tight text-[clamp(42px,8vw,140px)] every-month">
                     EVERY MONTH
                 </p>
             </div>

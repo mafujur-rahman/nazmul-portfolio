@@ -144,9 +144,12 @@ export default function Services() {
     return (
         <section className="min-h-screen bg-black text-white px-4 md:px-12 lg:px-24 xl:px-48 py-20">
             <div className="text-center mb-16">
-                <h2 className="text-2xl md:text-4xl lg:text-6xl font-bold whitespace-nowrap ">
-                    <span className="line-through opacity-50">One</span> a few more things.
+                <h2 className="text-2xl md:text-4xl lg:text-6xl font-bold whitespace-nowrap">
+                    <span className="bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">
+                        <span className="line-through text-white">One</span> a few more things.
+                    </span>
                 </h2>
+
                 <p className="mt-4 text-gray-400 max-w-2xl md:max-w-xl mx-auto">
                     There's even more to discover. Fey brings you a collection of advanced
                     tools designed to refine and elevate your workflow.
@@ -161,7 +164,7 @@ export default function Services() {
                         ref={(el) => (cardsRef.current[index] = el)}
                         className={`bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-700 rounded-2xl cursor-pointer relative overflow-hidden shadow-lg transition-all duration-500 flex flex-col ${index === activeIndex ? 'bg-cover bg-center' : ''}`}
                         onMouseEnter={() => setActiveIndex(index)}
-                        style={{ 
+                        style={{
                             flex: index === activeIndex ? 3 : 1,
                             backgroundImage: index === activeIndex ? `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(${service.bgImage})` : ''
                         }}

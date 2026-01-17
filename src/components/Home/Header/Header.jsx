@@ -6,7 +6,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HiMenu, HiX, HiArrowDown } from 'react-icons/hi';
 import { MdOutgoingMail } from "react-icons/md";
-import About from '../About/About';
 
 const Header = () => {
     const overlayRef = useRef(null);
@@ -21,7 +20,6 @@ const Header = () => {
     const creativeTextRef = useRef(null);
     const rotatingTextRef = useRef(null);
 
-    // Text to rotate in the "CREATIVE" position
     const rotatingTexts = ['CREATIVE', 'GRAPHICS', 'UI/UX', 'DIGITAL'];
     const [currentRotatingText, setCurrentRotatingText] = useState(0);
 
@@ -30,17 +28,15 @@ const Header = () => {
 
         const tl = gsap.timeline();
 
-        // Initial overlay animation
         tl.to(overlayRef.current, {
             yPercent: 100,
             duration: 1.8,
             ease: 'power4.inOut',
         });
 
-        // Designer text fill animation
         tl.fromTo(
             designerTextRef.current,
-            { 
+            {
                 backgroundImage: 'linear-gradient(to top, white 0%, white 0%, transparent 0%)',
                 backgroundClip: 'text',
                 WebkitBackgroundClip: 'text',
@@ -55,7 +51,6 @@ const Header = () => {
             '>-1.5'
         );
 
-        // Other elements animation
         tl.from(
             [nazmulRef.current, ulRef.current, designDigestRef.current],
             {
@@ -68,7 +63,6 @@ const Header = () => {
             '>-0.8'
         );
 
-        // Creative text animation (slides down from above)
         tl.from(
             creativeTextRef.current,
             {
@@ -89,7 +83,7 @@ const Header = () => {
                 duration: 0.5,
                 ease: 'power2.in',
                 onComplete: () => {
-                    setCurrentRotatingText((prev) => 
+                    setCurrentRotatingText((prev) =>
                         (prev + 1) % rotatingTexts.length
                     );
                     // Reset position before animating in
@@ -108,14 +102,12 @@ const Header = () => {
             });
         }, 3000);
 
-
         return () => {
             clearInterval(rotateInterval);
             ScrollTrigger.getAll().forEach(trigger => trigger.kill());
         };
     }, []);
 
-    // Sidebar toggle (left side)
     useEffect(() => {
         if (!sidebarRef.current) return;
 
@@ -139,148 +131,126 @@ const Header = () => {
                 }
             );
         } else {
-            gsap.to(menuLinksRef.current, {
-                x: -50,
-                opacity: 0,
-                duration: 0.3,
-                stagger: 0.05,
-                ease: 'power3.in',
-            });
-
             gsap.to(sidebarRef.current, {
                 x: '-100%',
                 duration: 0.5,
-                delay: 0.3,
                 ease: 'power3.in',
                 pointerEvents: 'none',
             });
         }
     }, [menuOpen]);
 
-    const navItems = [
-        'HOME',
-        'ABOUT',
-        'SERVICES',
-        'PORTFOLIO',
-        'PRICING',
-        'CONTACT',
-    ];
+    const navItems = ['HOME', 'ABOUT', 'SERVICES', 'PORTFOLIO', 'PRICING', 'CONTACT'];
 
     return (
-        <>
-            <div>
-                <section
-                    ref={headerRef}
-                    className="relative bg-black min-h-screen w-full overflow-hidden text-white font-sans px-6 bg-[url('/b-pic.jpg')] bg-cover bg-center flex flex-col justify-between"
-                >
-                    {/* Overlay */}
-                    <div
-                        ref={overlayRef}
-                        className="fixed inset-0 z-[9999] flex items-center justify-center bg-white "
-                    >
-                    </div>
+        <section
+            ref={headerRef}
+            className="relative bg-black min-h-screen w-full overflow-hidden text-white px-6 lg:px-20 bg-[url('/b-pic.jpg')] bg-cover bg-center flex flex-col justify-between"
+        >
+            {/* Overlay */}
+            <div
+                ref={overlayRef}
+                className="fixed inset-0 z-[9999] bg-white"
+            />
 
-                    {/* Sidebar menu (left side) */}
-                    <nav
-                        ref={sidebarRef}
-                        className="fixed top-0 left-0 h-full w-72 bg-black bg-opacity-95 text-white z-[10000] pointer-events-none -translate-x-full"
-                        style={{ transform: 'translateX(-100%)' }}
-                    >
-                        <div className="flex justify-end p-6">
-                            <button
-                                aria-label="Close menu"
-                                onClick={() => setMenuOpen(false)}
-                                className="text-white text-3xl focus:outline-none"
-                            >
-                                <HiX />
-                            </button>
-                        </div>
+            {/* Sidebar */}
+            <nav
+                ref={sidebarRef}
+                className="fixed top-0 left-0 h-full w-72 bg-black z-[10000] -translate-x-full"
+            >
+                <div className="flex justify-end p-6">
+                    <button onClick={() => setMenuOpen(false)}>
+                        <HiX className="text-3xl" />
+                    </button>
+                </div>
 
-                        <ul className="flex flex-col items-center space-y-10 mt-10 text-2xl font-jamgrotesque">
-                            {navItems.map((item, idx) => (
-                                <li
-                                    key={item}
-                                    ref={(el) => (menuLinksRef.current[idx] = el)}
-                                    className="cursor-pointer hover:text-gray-400 transition-colors"
-                                    onClick={() => setMenuOpen(false)}
-                                >
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-
-                    {/* Fixed Logo & Menu */}
-                    <div className="fixed top-0 left-0 right-0 flex items-center justify-between px-6 md:px-10 py-6 z-60 w-full">
-                        <button
-                            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-                            onClick={() => setMenuOpen((prev) => !prev)}
-                            className="text-white text-3xl focus:outline-none z-50"
+                <ul className="flex flex-col items-center space-y-10 mt-12 text-2xl">
+                    {navItems.map((item, idx) => (
+                        <li
+                            key={item}
+                            ref={(el) => (menuLinksRef.current[idx] = el)}
+                            onClick={() => setMenuOpen(false)}
+                            className="cursor-pointer hover:text-gray-400"
                         >
-                            {menuOpen ? <HiX /> : <HiMenu />}
-                        </button>
+                            {item}
+                        </li>
+                    ))}
+                </ul>
+            </nav>
 
-                        <div ref={nazmulRef}>
-                            <img src="/logo-3.png" alt="" className="w-48 h-auto" />
-                        </div>
+            {/* NAVBAR */}
+            <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between py-6 px-6 lg:px-20">
+                {/* Menu */}
+                <button
+                    onClick={() => setMenuOpen(prev => !prev)}
+                    className="text-3xl"
+                >
+                    {menuOpen ? <HiX /> : <HiMenu />}
+                </button>
 
-                        <div>
-                            <MdOutgoingMail className="w-8 h-auto" />
-                        </div>
-                    </div>
+                {/* Logo */}
+                <div ref={nazmulRef}>
+                    <img
+                        src="/logo-3.png"
+                        alt="Logo"
+                        className="w-36 md:w-44 lg:w-48"
+                    />
+                </div>
 
-                    {/* Center Content */}
-                    <div className="flex flex-col items-center justify-center flex-grow text-center px-4 pt-44">
-                        <h1 className="text-7xl md:text-8xl lg:text-[100px] xl:text-[120px] 2xl:text-[140px] font-bold leading-none w-full">
-                            <span 
-                                ref={creativeTextRef}
-                                className="block h-[1em] overflow-hidden relative"
-                            >
-                                <span 
-                                    ref={rotatingTextRef}
-                                    className="block"
-                                >
-                                    {rotatingTexts[currentRotatingText]}
-                                </span>
-                            </span>
-                            <span 
-                                ref={designerTextRef}
-                                className="text-7xl md:text-8xl lg:text-[120px] xl:text-[150px] 2xl:text-[200px] font-bold leading-none w-full"
-                            >
-                                DESIGNER
-                            </span>
-                        </h1>
-                        <p className="mt-8 max-w-2xl text-lg md:text-xl text-gray-300">
-                            I create modern, user-friendly, and visually stunning designs that elevate your brand's digital presence.
-                        </p>
-
-                        {/* Scroll Down */}
-                        <div className="mt-16 flex flex-col items-center gap-2 animate-bounce">
-                            <span className="text-gray-400 text-sm">Scroll Down</span>
-                            <HiArrowDown className="text-2xl" />
-                        </div>
-                    </div>
-
-                    {/* Bottom Section */}
-                    <div className="flex justify-between items-end pb-6 pt-4">
-                        {/* Left side with vertical line and text */}
-                        <div className="flex items-center gap-4">
-                            <div className="w-[2px] h-12 bg-gray-500"></div>
-                            <span className="uppercase tracking-widest text-sm text-gray-400">Portfolio 2026</span>
-                        </div>
-
-                        {/* Right side with social links */}
-                        <div className="flex items-center gap-6 text-gray-400">
-                            <a href="#" className="hover:text-white transition-colors">Instagram</a>
-                            <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
-                            <a href="#" className="hover:text-white transition-colors">Dribbble</a>
-                            <a href="#" className="hover:text-white transition-colors">Behance</a>
-                        </div>
-                    </div>
-                </section>
+                {/* Mail (desktop only) */}
+                <div className="hidden lg:block">
+                    <MdOutgoingMail className="w-8 h-auto" />
+                </div>
             </div>
-        </>
+
+            {/* CENTER CONTENT */}
+            <div className="flex flex-col items-center justify-center flex-grow text-center pt-44">
+                <h1 className="font-bold leading-none">
+                    <span
+                        ref={creativeTextRef}
+                        className="block h-[1em] overflow-hidden text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+                    >
+                        <span ref={rotatingTextRef}>
+                            {rotatingTexts[currentRotatingText]}
+                        </span>
+                    </span>
+
+                    <span
+                        ref={designerTextRef}
+                        className="block text-6xl md:text-7xl lg:text-8xl xl:text-[120px] 2xl:text-[160px]"
+                    >
+                        DESIGNER
+                    </span>
+                </h1>
+
+                <p className="mt-8 max-w-2xl text-base md:text-lg text-gray-300 px-4">
+                    I create modern, user-friendly, and visually stunning designs that elevate your brand's digital presence.
+                </p>
+
+                <div className="mt-16 flex flex-col items-center gap-2 animate-bounce">
+                    <span className="text-gray-400 text-sm">Scroll Down</span>
+                    <HiArrowDown className="text-2xl" />
+                </div>
+            </div>
+
+            {/* FOOTER STRIP */}
+            <div className="flex justify-between items-end pb-6 pt-4 text-sm text-gray-400">
+                <div className="flex items-center gap-4">
+                    <div className="w-[2px] h-12 bg-gray-500" />
+                    <span className="uppercase tracking-widest">Portfolio 2026</span>
+                </div>
+
+                <div className="hidden md:flex gap-6">
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Dribbble</a>
+                    <a href="#">Behance</a>
+                </div>
+            </div>
+        </section>
     );
 };
 
 export default Header;
+
+
