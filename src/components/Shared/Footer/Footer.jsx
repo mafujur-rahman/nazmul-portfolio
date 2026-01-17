@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Footer = () => {
     return (
-        <footer className="relative bg-black text-white py-20 px-6 border-t border-white/10">
+        <footer id="contact" className="relative bg-black text-white py-20 px-6 border-t border-white/10">
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
                 {/* Left: Brand or Logo */}
                 <div className="text-2xl font-bold text-white/90 ">

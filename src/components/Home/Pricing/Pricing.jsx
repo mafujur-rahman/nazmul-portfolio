@@ -110,6 +110,7 @@ const Pricing = () => {
 
     return (
         <section
+        id="pricing"
             ref={sectionRef}
             className="
         relative bg-black

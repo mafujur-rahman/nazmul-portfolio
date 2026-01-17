@@ -64,6 +64,7 @@ export default function AboutSection() {
 
   return (
     <section
+    id="about"
       ref={sectionRef}
       className="relative w-full min-h-screen px-6 lg:px-20 py-24 bg-black overflow-hidden"
     >

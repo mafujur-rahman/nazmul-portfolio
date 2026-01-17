@@ -142,7 +142,7 @@ export default function Services() {
     }, [activeIndex]);
 
     return (
-        <section className="min-h-screen bg-black text-white px-4 md:px-12 lg:px-24 xl:px-48 py-20">
+        <section id="services" className="min-h-screen bg-black text-white px-4 md:px-12 lg:px-24 xl:px-48 py-20">
             <div className="text-center mb-16">
                 <h2 className="text-2xl md:text-4xl lg:text-6xl font-bold whitespace-nowrap">
                     <span className="bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">

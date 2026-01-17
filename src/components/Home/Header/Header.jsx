@@ -140,10 +140,11 @@ const Header = () => {
         }
     }, [menuOpen]);
 
-    const navItems = ['HOME', 'ABOUT', 'SERVICES', 'PORTFOLIO', 'PRICING', 'CONTACT'];
+    const navItems = ['HOME', 'ABOUT', 'SERVICES', 'PROJECTS', 'PRICING', 'CONTACT'];
 
     return (
         <section
+        id='home'
             ref={headerRef}
             className="relative bg-black min-h-screen w-full overflow-hidden text-white px-6 lg:px-20 bg-[url('/b-pic.jpg')] bg-cover bg-center flex flex-col justify-between"
         >
@@ -156,11 +157,11 @@ const Header = () => {
             {/* Sidebar */}
             <nav
                 ref={sidebarRef}
-                className="fixed top-0 left-0 h-full w-72 bg-black z-[10000] -translate-x-full"
+                className="fixed top-0 left-0 h-full w-72 bg-white z-[10000] -translate-x-full"
             >
                 <div className="flex justify-end p-6">
                     <button onClick={() => setMenuOpen(false)}>
-                        <HiX className="text-3xl" />
+                        <HiX className="text-3xl text-black" />
                     </button>
                 </div>
 
@@ -169,13 +170,21 @@ const Header = () => {
                         <li
                             key={item}
                             ref={(el) => (menuLinksRef.current[idx] = el)}
-                            onClick={() => setMenuOpen(false)}
-                            className="cursor-pointer hover:text-gray-400"
+                            onClick={() => {
+                                setMenuOpen(false);
+                                // Scroll to section by id
+                                const section = document.getElementById(item.toLowerCase());
+                                if (section) {
+                                    section.scrollIntoView({ behavior: "smooth" });
+                                }
+                            }}
+                            className="cursor-pointer transition-all duration-300 text-black hover:bg-clip-text hover:text-transparent hover:bg-gradient-to-r hover:from-cyan-400 hover:to-pink-500"
                         >
                             {item}
                         </li>
                     ))}
                 </ul>
+
             </nav>
 
             {/* NAVBAR */}
